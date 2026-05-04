@@ -1,4 +1,5 @@
-<img width="2364" height="1773" alt="配图-B2B-design-md" src="https://github.com/user-attachments/assets/0910ff52-b6f1-4b40-906d-4c08a9f34578" />
+<img width="2364" height="1773" alt="配图-B2B-design-md" src="https://github.com/user-attachments/assets/d1d106b7-501c-4a18-97cb-fcb077c94adf" />
+
 
 # Mainstream B2B Design Systems → design.md 体系
 
