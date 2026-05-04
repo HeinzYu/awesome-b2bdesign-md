@@ -1,3 +1,5 @@
+<img width="2364" height="1773" alt="配图-B2B-design-md" src="https://github.com/user-attachments/assets/0910ff52-b6f1-4b40-906d-4c08a9f34578" />
+
 # Mainstream B2B Design Systems → design.md 体系
 
 将原始资料中的“国际 + 国内主流 B2B Design Systems”整理为可发布到 GitHub、可供设计师/开发者直接使用、并可被 Codex / Cursor / Trae 等工具稳定解析与复用的 `design.md` 条目集合（YAML frontmatter + 结构化 resources + link_health）。
