@@ -12,20 +12,25 @@ highlights:
   - 主题能力强
 resources:
   docs: https://semi.design/
-  design_to_code: https://semi.design/zh-CN/advanced/design-to-code
+  components: https://semi.design/en-US/start/overview
   tokens: https://semi.design/zh-CN/basic/tokens
-  components: unknown
-  repo: unknown
+  repo: https://github.com/DouyinFE/semi-design
   tooling: unknown
+implementation:
+  framework: React
+  npm:
+    - "@douyinfe/semi-ui"
+    - "@douyinfe/semi-icons"
+  notes:
+    - Semi 支持主题能力；优先使用官方 token 与主题配置
 link_health:
   website: public_ok
   resources.docs: public_ok
-  resources.design_to_code: public_ok
+  resources.components: public_ok
   resources.tokens: public_ok
-  resources.components: unknown
-  resources.repo: unknown
+  resources.repo: public_ok
   resources.tooling: unknown
-last_verified: 2026-05-04
+last_verified: 2026-06-05
 sources:
   - title: Mainstream B2B Design Systems 原始资料（本仓库）
     url: ../../Mainstream B2B Design Systems 原始资料.md
@@ -36,5 +41,6 @@ sources:
 
 ## Resources
 - Website: https://semi.design/
-- Design to Code: https://semi.design/zh-CN/advanced/design-to-code
+- Components: https://semi.design/en-US/start/overview
 - Tokens: https://semi.design/zh-CN/basic/tokens
+- GitHub: https://github.com/DouyinFE/semi-design

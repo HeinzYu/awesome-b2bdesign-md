@@ -13,18 +13,25 @@ highlights:
   - 工程化强
 resources:
   docs: https://arco.design/
-  components_example: https://arco.design/react/components/button
-  tokens: unknown
-  repo: unknown
+  components: https://arco.design/react/components/button
+  tokens: https://arco.design/react/docs/designlab
+  repo: https://github.com/arco-design/arco-design
   tooling: https://github.com/arco-design/arco-cli/tree/main
+implementation:
+  framework: React
+  npm:
+    - "@arco-design/web-react"
+    - "@arco-design/web-react/icon"
+  notes:
+    - 优先使用 Arco 的主题/Token 体系，不要重复实现一套变量
 link_health:
   website: public_ok
   resources.docs: public_ok
-  resources.components_example: public_ok
-  resources.tokens: unknown
-  resources.repo: unknown
+  resources.components: public_ok
+  resources.tokens: public_ok
+  resources.repo: public_ok
   resources.tooling: public_ok
-last_verified: 2026-05-04
+last_verified: 2026-06-05
 sources:
   - title: Mainstream B2B Design Systems 原始资料（本仓库）
     url: ../../Mainstream B2B Design Systems 原始资料.md
@@ -35,5 +42,7 @@ sources:
 
 ## Resources
 - Website: https://arco.design/
-- Component Example (Button): https://arco.design/react/components/button
+- Components: https://arco.design/react/components/button
+- Tokens / DesignLab: https://arco.design/react/docs/designlab
+- GitHub: https://github.com/arco-design/arco-design
 - Tooling (arco-cli): https://github.com/arco-design/arco-cli/tree/main

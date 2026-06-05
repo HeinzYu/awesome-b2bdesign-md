@@ -6,3 +6,6 @@ __pycache__/
 *.py[cod]
 
 .trae/
+
+# Generated DESIGN.md files — run `python scripts/generate_design_md.py --all` to regenerate
+design-md/

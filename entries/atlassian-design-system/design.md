@@ -13,17 +13,25 @@ highlights:
 resources:
   docs: https://atlassian.design/
   components: https://atlassian.design/components
-  tokens: unknown
-  repo: unknown
+  tokens: https://atlassian.design/foundations/design-tokens
+  repo: https://bitbucket.org/atlassian/atlaskit-mk-2
   tooling: unknown
+implementation:
+  framework: React
+  npm:
+    - "@atlaskit/button"
+    - "@atlaskit/tokens"
+    - "@atlaskit/theme"
+  notes:
+    - 按 Atlassian Tokens 驱动视觉层，避免绕过 token 直接写色值
 link_health:
   website: public_ok
   resources.docs: public_ok
   resources.components: public_ok
-  resources.tokens: unknown
-  resources.repo: unknown
+  resources.tokens: public_ok
+  resources.repo: public_ok
   resources.tooling: unknown
-last_verified: 2026-05-04
+last_verified: 2026-06-05
 sources:
   - title: Mainstream B2B Design Systems 原始资料（本仓库）
     url: ../../Mainstream B2B Design Systems 原始资料.md
@@ -35,3 +43,5 @@ sources:
 ## Resources
 - Website: https://atlassian.design/
 - Components: https://atlassian.design/components
+- Design Tokens: https://atlassian.design/foundations/design-tokens
+- Bitbucket (Atlaskit): https://bitbucket.org/atlassian/atlaskit-mk-2

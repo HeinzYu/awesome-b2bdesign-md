@@ -12,20 +12,24 @@ highlights:
   - 面向企业级复杂业务
 resources:
   docs: https://fusion.design/
-  business_components: https://fusion.design/pc/biz/1295?themeid=4
+  components: https://fusion.design/pc/doc/component/102
   tokens: https://fusion.design/pc/design-tokens?themeid=2
-  components: unknown
-  repo: unknown
+  repo: https://github.com/alibaba-fusion/next
   tooling: unknown
+implementation:
+  framework: React
+  npm:
+    - "@alifd/next"
+  notes:
+    - 优先使用 Fusion Next 的组件与主题能力，减少手写基础控件样式
 link_health:
   website: public_ok
   resources.docs: public_ok
-  resources.business_components: public_ok
+  resources.components: public_ok
   resources.tokens: public_ok
-  resources.components: unknown
-  resources.repo: unknown
+  resources.repo: public_ok
   resources.tooling: unknown
-last_verified: 2026-05-04
+last_verified: 2026-06-05
 sources:
   - title: Mainstream B2B Design Systems 原始资料（本仓库）
     url: ../../Mainstream B2B Design Systems 原始资料.md
@@ -36,5 +40,6 @@ sources:
 
 ## Resources
 - Website: https://fusion.design/
-- Business Components: https://fusion.design/pc/biz/1295?themeid=4
+- Components: https://fusion.design/pc/doc/component/102
 - Design Tokens: https://fusion.design/pc/design-tokens?themeid=2
+- GitHub: https://github.com/alibaba-fusion/next

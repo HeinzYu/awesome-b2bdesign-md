@@ -2,7 +2,7 @@ import argparse
 import os
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Dict, List, Optional
 
@@ -20,103 +20,7 @@ class Entry:
     scenarios: List[str]
     highlights: List[str]
     resources: Dict[str, str]
-
-
-IMPLEMENTATION: Dict[str, Dict[str, object]] = {
-    "adobe-spectrum": {
-        "framework": "React",
-        "npm": ["@adobe/react-spectrum", "@react-spectrum/provider"],
-        "notes": [
-            "优先使用 React Spectrum 组件，不要自己重做控件外观",
-            "优先使用其内置的布局/主题能力，避免混用多个 UI 框架",
-        ],
-    },
-    "ant-design": {
-        "framework": "React",
-        "npm": ["antd", "@ant-design/icons"],
-        "notes": [
-            "使用 Ant Design 组件作为像素级来源，避免自定义按钮/表单基础样式",
-            "主题定制使用官方 Token/主题方案（例如 ConfigProvider），不要散落硬编码颜色",
-        ],
-    },
-    "arco-design": {
-        "framework": "React",
-        "npm": ["@arco-design/web-react", "@arco-design/web-react/icon"],
-        "notes": [
-            "优先使用 Arco 的主题/Token 体系，不要重复实现一套变量",
-        ],
-    },
-    "atlassian-design-system": {
-        "framework": "React",
-        "npm": ["@atlaskit/button", "@atlaskit/tokens", "@atlaskit/theme"],
-        "notes": [
-            "按 Atlassian Tokens 驱动视觉层，避免绕过 token 直接写色值",
-        ],
-    },
-    "fusion-design": {
-        "framework": "React",
-        "npm": ["@alifd/next"],
-        "notes": [
-            "优先使用 Fusion Next 的组件与主题能力，减少手写基础控件样式",
-        ],
-    },
-    "github-primer": {
-        "framework": "React",
-        "npm": ["@primer/react", "@primer/octicons-react"],
-        "notes": [
-            "优先用 Primer 组件与系统 token，避免自定义出第二套 spacing/radius",
-        ],
-    },
-    "ibm-carbon-design-system": {
-        "framework": "React",
-        "npm": ["@carbon/react"],
-        "notes": [
-            "Carbon 对信息密度与可访问性要求严格，组件优先，不要改动交互细节",
-        ],
-    },
-    "microsoft-fluent-design-system": {
-        "framework": "React",
-        "npm": ["@fluentui/react-components"],
-        "notes": [
-            "Fluent 强依赖 token 与主题 Provider；布局与控件尽量走官方组件",
-        ],
-    },
-    "salesforce-lightning-design-system": {
-        "framework": "CSS/HTML",
-        "npm": ["@salesforce-ux/design-system"],
-        "notes": [
-            "SLDS 是以 CSS class 为核心的系统，优先使用官方 class 组合，不要自己重写样式",
-        ],
-    },
-    "semi-design": {
-        "framework": "React",
-        "npm": ["@douyinfe/semi-ui", "@douyinfe/semi-icons"],
-        "notes": [
-            "Semi 支持主题能力；优先使用官方 token 与主题配置",
-        ],
-    },
-    "shopify-polaris": {
-        "framework": "React",
-        "npm": ["@shopify/polaris", "@shopify/polaris-icons"],
-        "notes": [
-            "Polaris 对电商后台的交互模式有强约束，优先按其 Pattern 实现",
-        ],
-    },
-    "tdesign": {
-        "framework": "React",
-        "npm": ["tdesign-react"],
-        "notes": [
-            "TDesign 多端体系强，Web 端优先走 tdesign-react 组件与主题",
-        ],
-    },
-    "zendesk-garden": {
-        "framework": "React",
-        "npm": ["@zendeskgarden/react-components", "@zendeskgarden/react-theming"],
-        "notes": [
-            "Garden 有明确的 theming 入口，避免绕过 theme provider",
-        ],
-    },
-}
+    implementation: Dict[str, object] = field(default_factory=dict)
 
 
 def read_text(p: str) -> str:
@@ -131,34 +35,48 @@ def parse_frontmatter(text: str) -> Dict[str, object]:
     raw = m.group(1)
     out: Dict[str, object] = {}
     current_key: Optional[str] = None
+    indent_level = 0  # track nesting depth
+
     for line in raw.splitlines():
         if not line.strip():
             continue
-        if re.match(r"^[a-zA-Z0-9_-]+:\s*", line):
-            k, v = line.split(":", 1)
-            k = k.strip()
-            v = v.strip()
+
+        # top-level key
+        top_match = re.match(r"^([a-zA-Z0-9_-]+):\s*(.*)", line)
+        if top_match:
+            k = top_match.group(1).strip()
+            v = top_match.group(2).strip()
             current_key = k
+            indent_level = 0
             if v == "":
                 out[k] = {}
             else:
                 out[k] = v
             continue
+
         if current_key is None:
             continue
-        if isinstance(out.get(current_key), dict):
-            m2 = re.match(r"^\s{2}([a-zA-Z0-9_.-]+):\s*(.*)$", line)
-            if m2:
-                out[current_key][m2.group(1)] = m2.group(2).strip()
-                continue
-        if isinstance(out.get(current_key), dict) is False:
-            pass
-        if isinstance(out.get(current_key), list):
-            pass
-        if line.startswith("  - "):
+
+        # list item: "  - value"
+        list_match = re.match(r"^\s+-\s+(.*)", line)
+        if list_match:
+            val = list_match.group(1).strip()
             if not isinstance(out.get(current_key), list):
                 out[current_key] = []
-            out[current_key].append(line.replace("  - ", "", 1).strip())
+            out[current_key].append(val)
+            continue
+
+        # nested dict: "  key: value"
+        nested_match = re.match(r"^\s{2}([a-zA-Z0-9_.@/-]+):\s*(.*)", line)
+        if nested_match and isinstance(out.get(current_key), dict):
+            nk = nested_match.group(1).strip()
+            nv = nested_match.group(2).strip()
+            if nv == "":
+                out[current_key][nk] = {}
+            else:
+                out[current_key][nk] = nv
+            continue
+
     return out
 
 
@@ -168,6 +86,7 @@ def load_entry(root: str, entry_id: str) -> Entry:
     resources = fm.get("resources") if isinstance(fm.get("resources"), dict) else {}
     scenarios = fm.get("scenarios") if isinstance(fm.get("scenarios"), list) else []
     highlights = fm.get("highlights") if isinstance(fm.get("highlights"), list) else []
+    implementation = fm.get("implementation") if isinstance(fm.get("implementation"), dict) else {}
     return Entry(
         entry_id=str(fm.get("id") or entry_id),
         name=str(fm.get("name") or entry_id),
@@ -177,14 +96,18 @@ def load_entry(root: str, entry_id: str) -> Entry:
         scenarios=[str(x) for x in scenarios],
         highlights=[str(x) for x in highlights],
         resources={str(k): str(v) for k, v in resources.items()},
+        implementation=implementation,
     )
 
 
 def render_design_md(entry: Entry) -> str:
-    impl = IMPLEMENTATION.get(entry.entry_id, {})
+    impl = entry.implementation
     framework = str(impl.get("framework") or "unknown")
     npm = impl.get("npm") if isinstance(impl.get("npm"), list) else []
     notes = impl.get("notes") if isinstance(impl.get("notes"), list) else []
+
+    if not impl:
+        print(f"WARNING: {entry.entry_id} has no implementation data in frontmatter", file=sys.stderr)
 
     lines: List[str] = []
     lines.append(f"# DESIGN.md — {entry.name}")
@@ -213,7 +136,7 @@ def render_design_md(entry: Entry) -> str:
     scene = "、".join([x for x in entry.scenarios if x]) or "B2B / SaaS / 中后台"
     lines.append(f"{entry.name} 的核心定位是面向 {scene} 的设计系统：{base}。")
     lines.append(
-        "为了达到“像素级一致”，本项目的 UI 以该系统的官方组件/样式作为唯一事实来源："
+        "为了达到"像素级一致"，本项目的 UI 以该系统的官方组件/样式作为唯一事实来源："
         "优先使用其组件库与 Token 体系，不自行发明第二套颜色/字号/圆角/阴影。"
     )
     lines.append("")
@@ -245,7 +168,7 @@ def render_design_md(entry: Entry) -> str:
     lines.append("## 6. Depth & Elevation")
     lines.append("")
     lines.append("- 卡片、浮层、抽屉等层级遵循系统默认阴影与圆角。")
-    lines.append("- 不自定义“更炫”的阴影；保持与系统一致的层级语言。")
+    lines.append("- 不自定义"更炫"的阴影；保持与系统一致的层级语言。")
     lines.append("")
     lines.append("## 7. Do's and Don'ts")
     lines.append("")
@@ -305,7 +228,6 @@ def main():
     parser.add_argument("--out", default="design-md")
     parser.add_argument("--id", dest="entry_id")
     parser.add_argument("--all", action="store_true")
-    parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
     root = args.root
@@ -319,24 +241,16 @@ def main():
         parser.error("use --all or --id")
         return 2
 
-    changed = False
     for entry_id in ids:
         entry = load_entry(root, entry_id)
         out_dir = os.path.join(out_root, entry.entry_id)
         ensure_dir(out_dir)
         out_file = os.path.join(out_dir, "DESIGN.md")
-        c = render_design_md(entry)
-        did_write = write_if_changed(out_file, c)
-        changed = changed or did_write
+        write_if_changed(out_file, render_design_md(entry))
 
-    if args.check and changed:
-        print("generated files are out of date; re-run scripts/generate_design_md.py --all")
-        return 1
-
-    print(f"OK generated {len(ids)} DESIGN.md files")
+    print(f"OK generated {len(ids)} DESIGN.md files in {args.out}/")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
-

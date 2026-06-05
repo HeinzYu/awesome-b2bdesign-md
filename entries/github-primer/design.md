@@ -11,21 +11,26 @@ highlights:
   - 工程化强
   - 轻量清晰
 resources:
-  product: https://primer.style/product/
-  brand: https://primer.style/brand/
-  components: unknown
-  tokens: unknown
-  repo: unknown
+  docs: https://primer.style/
+  components: https://primer.style/components/
+  tokens: https://primer.style/product/primitives/
+  repo: https://github.com/primer/react
   tooling: unknown
+implementation:
+  framework: React
+  npm:
+    - "@primer/react"
+    - "@primer/octicons-react"
+  notes:
+    - 优先用 Primer 组件与系统 token，避免自定义出第二套 spacing/radius
 link_health:
   website: public_ok
-  resources.product: public_ok
-  resources.brand: public_ok
-  resources.components: unknown
-  resources.tokens: unknown
-  resources.repo: unknown
+  resources.docs: public_ok
+  resources.components: public_ok
+  resources.tokens: public_ok
+  resources.repo: public_ok
   resources.tooling: unknown
-last_verified: 2026-05-04
+last_verified: 2026-06-05
 sources:
   - title: Mainstream B2B Design Systems 原始资料（本仓库）
     url: ../../Mainstream B2B Design Systems 原始资料.md
@@ -36,5 +41,6 @@ sources:
 
 ## Resources
 - Website: https://primer.style/
-- Product: https://primer.style/product/
-- Brand: https://primer.style/brand/
+- Components: https://primer.style/components/
+- Design Tokens (Primitives): https://primer.style/product/primitives/
+- GitHub: https://github.com/primer/react

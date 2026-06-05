@@ -13,18 +13,24 @@ highlights:
   - 业务组件完整
 resources:
   docs: https://www.lightningdesignsystem.com/
-  components: https://www.lightningdesignsystem.com/2e1ef8501/p/755aff-components/b/1930c8
-  tokens: unknown
-  repo: unknown
+  components: https://www.lightningdesignsystem.com/components/overview/
+  tokens: https://developer.salesforce.com/docs/platform/lwc/guide/create-components-css-design-tokens.html
+  repo: https://github.com/salesforce-ux/design-system
   tooling: unknown
+implementation:
+  framework: CSS/HTML
+  npm:
+    - "@salesforce-ux/design-system"
+  notes:
+    - SLDS 是以 CSS class 为核心的系统，优先使用官方 class 组合，不要自己重写样式
 link_health:
   website: public_ok
   resources.docs: public_ok
   resources.components: public_ok
-  resources.tokens: unknown
-  resources.repo: unknown
+  resources.tokens: public_ok
+  resources.repo: public_ok
   resources.tooling: unknown
-last_verified: 2026-05-04
+last_verified: 2026-06-05
 sources:
   - title: Mainstream B2B Design Systems 原始资料（本仓库）
     url: ../../Mainstream B2B Design Systems 原始资料.md
@@ -35,4 +41,6 @@ sources:
 
 ## Resources
 - Website: https://www.lightningdesignsystem.com/
-- Components: https://www.lightningdesignsystem.com/2e1ef8501/p/755aff-components/b/1930c8
+- Components: https://www.lightningdesignsystem.com/components/overview/
+- Design Tokens (LWC): https://developer.salesforce.com/docs/platform/lwc/guide/create-components-css-design-tokens.html
+- GitHub: https://github.com/salesforce-ux/design-system
