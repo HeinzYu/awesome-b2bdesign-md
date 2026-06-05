@@ -11,6 +11,8 @@ on:
 jobs:
   link-check:
     runs-on: ubuntu-latest
+    env:
+      ACTIONS_ALLOW_USE_UNPRUNED_NODE_VERSIONS: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

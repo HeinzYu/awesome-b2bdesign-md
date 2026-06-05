@@ -14,7 +14,7 @@ highlights:
 resources:
   docs: https://www.lightningdesignsystem.com/
   components: https://www.lightningdesignsystem.com/components/overview/
-  tokens: https://developer.salesforce.com/docs/platform/lwc/guide/create-components-css-design-tokens.html
+  tokens: https://www.lightningdesignsystem.com/platforms/lightning/reference/
   repo: https://github.com/salesforce-ux/design-system
   tooling: unknown
 implementation:
@@ -42,5 +42,5 @@ sources:
 ## Resources
 - Website: https://www.lightningdesignsystem.com/
 - Components: https://www.lightningdesignsystem.com/components/overview/
-- Design Tokens (LWC): https://developer.salesforce.com/docs/platform/lwc/guide/create-components-css-design-tokens.html
+- Global Styling Hooks (Design Tokens): https://www.lightningdesignsystem.com/platforms/lightning/reference/
 - GitHub: https://github.com/salesforce-ux/design-system
