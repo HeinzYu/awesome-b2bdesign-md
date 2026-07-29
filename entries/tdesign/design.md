@@ -31,7 +31,7 @@ link_health:
 last_verified: 2026-06-05
 sources:
   - title: Mainstream B2B Design Systems 原始资料（本仓库）
-    url: ../../Mainstream B2B Design Systems 原始资料.md
+    url: ../../docs/原始资料.md
 ---
 
 ## Overview
